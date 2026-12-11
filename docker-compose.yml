@@ -21,8 +21,21 @@ services:
     environment:
       DB_HOST: db
       SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      RAILS_SERVE_STATIC_FILES: "true"
+
+  caddy:
+    image: caddy:2
+    depends_on:
+      - codeocean
     ports:
-      - "7000:7000"
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
 
 volumes:
   db-data:
+  caddy-data:
+  caddy-config:
